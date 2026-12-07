@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FreeAPI · 免费 AI API 目录</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="FreeAPI 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FreeAPI<span class="brand-period">.</span></span></a>
+    <p class="nav-label">资源目录</p>
+    <nav aria-label="资源目录">
+      <button class="nav-button" type="button" data-view="models" aria-current="page"><i class="icon grid" aria-hidden="true"></i>模型目录</button>
+      <button class="nav-button" type="button" data-view="providers"><i class="icon layers" aria-hidden="true"></i>供应商</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-button" id="source-button" type="button"><i class="icon book" aria-hidden="true"></i>数据来源</button>
+      <div class="offline"><span aria-hidden="true"></span>本地离线目录</div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><p>资源库 <span aria-hidden="true">/</span> <strong id="breadcrumb">模型目录</strong></p><p class="snapshot" id="snapshot">数据快照</p></header>
+    <div class="workspace">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">免费 AI API 目录</h1>
+          <p>查找模型和供应商，了解免费额度、调用限制与接入方式。</p>
+        </div>
+        <div class="hero-pattern" aria-hidden="true"></div>
+      </section>
+
+      <section class="stats" aria-label="目录统计">
+        <button type="button" data-stat="models"><span class="stat-label">模型记录</span><strong id="model-count">—</strong><span class="stat-note">按供应商分别统计</span></button>
+        <button type="button" data-stat="providers"><span class="stat-label">供应商</span><strong id="provider-count">—</strong><span class="stat-note">公开 API 目录</span></button>
+        <div class="stat-static"><span class="stat-label">有持续免费档的供应商</span><strong id="recurring-count">—</strong><span class="stat-note">含周期刷新和免费模型</span></div>
+      </section>
+
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-title"><h2 id="catalog-title">模型目录</h2><p id="result-count" aria-live="polite">正在读取目录…</p></div>
+        <form class="filters" id="filters" role="search">
+          <label class="search"><i class="icon search-icon" aria-hidden="true"></i><span class="sr-only">搜索目录</span><input type="search" id="search" name="q" placeholder="搜索模型、供应商或关键字…" autocomplete="off" maxlength="120"><kbd aria-hidden="true">/</kbd></label>
+          <div class="filter-options">
+            <label class="select-wrap"><span class="sr-only">免费类型</span><select id="tier" name="tier"><option value="">所有免费类型</option><option value="recurring">额度刷新 / 免费档</option><option value="always">长期免费模型</option><option value="trial">一次性试用</option><option value="limited">限时免费</option><option value="unknown">类型待确认</option></select></label>
+            <label class="select-wrap"><span class="sr-only">模型能力</span><select id="modality" name="modality"><option value="">所有能力</option><option value="text">文本</option><option value="code">编程</option><option value="reasoning">推理</option><option value="vision">视觉</option><option value="image">生图</option><option value="audio">语音</option><option value="stt">语音识别</option><option value="tts">语音合成</option><option value="embeddings">向量嵌入</option><option value="rerank">重排序</option><option value="ocr">OCR</option><option value="video">视频</option><option value="moderation">内容审核</option></select></label>
+            <label class="select-wrap provider-filter" id="provider-filter"><span class="sr-only">供应商</span><select id="provider" name="provider"><option value="">所有供应商</option></select></label>
+            <label class="checkbox"><input type="checkbox" id="nocard" name="nocard">免绑卡</label>
+          </div>
+        </form>
+        <div class="results" id="results" aria-busy="true">
+          <div class="table-scroll" id="table-scroll" tabindex="0" aria-label="目录结果表格">
+            <table>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="empty" hidden>
+            <strong id="empty-title">没有找到匹配结果</strong>
+            <p id="empty-text">试试其他关键词，或清除筛选条件。</p>
+            <button class="secondary-button" type="button" id="empty-action">清除筛选</button>
+          </div>
+          <div class="pagination" id="pagination" hidden>
+            <span id="page-summary"></span>
+            <div><button class="secondary-button" id="previous" type="button">上一页</button><button class="secondary-button" id="next" type="button">下一页</button></div>
+          </div>
+        </div>
+        <p class="catalog-footnote">额度来自公开数据快照。具体规则与当前余额以供应商控制台为准。</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="drawer-header"><p id="detail-label">目录详情</p><button class="close-button" type="button" aria-label="关闭详情">×</button></div>
+    <div class="drawer-body" id="detail-body"></div>
+  </dialog>
+  <noscript><p class="noscript">请启用 JavaScript 以搜索目录。</p></noscript>
+</body>
+</html>
